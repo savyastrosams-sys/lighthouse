@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lighthouse — You bring the expertise. We make you known.</title>
+<meta name="description" content="The institution for experts who want to become the trusted voice in their field. Not influence. Authority." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Sans:opsz,wght@9..40,300..700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --purple: #2E1A47;
+    --purple-deep: #1F1031;
+    --purple-light: #4D3470;
+    --cream: #FAF6EF;
+    --cream-deep: #F2EBDA;
+    --yellow: #E5B43F;
+    --yellow-soft: #F0CB6F;
+    --white: #FFFFFF;
+    --charcoal: #2D2D2D;
+    --gray: #6B6B6B;
+    --gray-soft: #A39E94;
+    --serif: 'Fraunces', 'Times New Roman', serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --container: 1240px;
+    --pad: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { font-family: var(--sans); background: var(--cream); color: var(--charcoal); line-height: 1.5; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; }
+
+  .wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--pad); }
+  .eyebrow { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--yellow); }
+  .eyebrow.muted { color: var(--gray); }
+  .rule { display: inline-block; width: 48px; height: 2px; background: var(--yellow); margin-bottom: 28px; }
+
+  /* Nav */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 18px var(--pad); background: rgba(46, 26, 71, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(229, 180, 63, 0.18); transition: padding 0.3s ease; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; padding: 0; }
+  .logo { font-family: var(--serif); font-size: 22px; color: var(--cream); font-weight: 400; letter-spacing: 0.02em; }
+  .logo span { color: var(--yellow); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { font-size: 13px; color: var(--cream); opacity: 0.78; transition: opacity 0.2s; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-btn { padding: 10px 18px; background: var(--yellow); color: var(--purple) !important; border-radius: 999px; font-weight: 600; font-size: 13px; transition: transform 0.2s, background 0.2s; opacity: 1 !important; }
+  .nav-btn:hover { transform: translateY(-1px); background: var(--yellow-soft); }
+  @media (max-width: 720px) { .nav-links a:not(.nav-btn) { display: none; } }
+
+  /* Hero */
+  .hero { background: var(--purple); color: var(--cream); padding: 150px var(--pad) 110px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -20%; right: -10%; width: 70%; height: 130%; background: radial-gradient(ellipse at center, rgba(229, 180, 63, 0.09) 0%, rgba(229, 180, 63, 0) 60%); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(250, 246, 239, 0.025) 1px, transparent 0); background-size: 32px 32px; pointer-events: none; }
+  .hero .wrap { position: relative; z-index: 2; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 44px; opacity: 0; animation: fadeUp 0.8s ease 0.1s forwards; }
+  .hero-eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 4px rgba(229, 180, 63, 0.18); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(229, 180, 63, 0.18); } 50% { box-shadow: 0 0 0 8px rgba(229, 180, 63, 0.08); } }
+  .hero h1 { font-family: var(--serif); font-weight: 350; font-size: clamp(2.8rem, 8vw, 7rem); line-height: 0.94; letter-spacing: -0.028em; font-variation-settings: "opsz" 144, "SOFT" 60; color: var(--white); max-width: 14ch; opacity: 0; animation: fadeUp 1s ease 0.25s forwards; }
+  .hero h1 .yellow { color: var(--yellow); }
+  .hero-sub { font-family: var(--serif); font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 350; line-height: 1.3; letter-spacing: -0.01em; margin-top: 40px; max-width: 22ch; color: var(--cream); font-variation-settings: "opsz" 144, "SOFT" 50; opacity: 0; animation: fadeUp 1s ease 0.4s forwards; }
+  .hero-tag { font-family: var(--sans); font-size: clamp(0.95rem, 1.2vw, 1.05rem); color: rgba(250, 246, 239, 0.7); margin-top: 20px; max-width: 44ch; line-height: 1.6; opacity: 0; animation: fadeUp 1s ease 0.55s forwards; }
+  .hero-ctas { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; opacity: 0; animation: fadeUp 1s ease 0.7s forwards; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; transition: transform 0.25s, background 0.25s, color 0.25s, box-shadow 0.25s; cursor: pointer; white-space: nowrap; }
+  .btn-primary { background: var(--yellow); color: var(--purple); box-shadow: 0 8px 24px rgba(229, 180, 63, 0.25); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(229, 180, 63, 0.35); }
+  .btn-secondary { background: transparent; color: var(--cream); border: 1px solid rgba(250, 246, 239, 0.28); }
+  .btn-secondary:hover { border-color: var(--cream); background: rgba(250, 246, 239, 0.05); transform: translateY(-2px); }
+  .btn .arrow { transition: transform 0.25s; }
+  .btn:hover .arrow { transform: translateX(4px); }
+  .hero-meta { margin-top: 64px; display: flex; flex-wrap: wrap; gap: 56px; border-top: 1px solid rgba(250, 246, 239, 0.1); padding-top: 32px; opacity: 0; animation: fadeUp 1s ease 0.85s forwards; }
+  .meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .meta-num { font-family: var(--serif); font-size: 32px; font-weight: 400; color: var(--yellow); font-variation-settings: "opsz" 144; }
+  .meta-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(250, 246, 239, 0.6); }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(24px); } }
+
+  /* Problem */
+  .problem { background: var(--cream); padding: 130px var(--pad); }
+  .problem h2 { font-family: var(--serif); font-weight: 350; font-size: clamp(2rem, 5.2vw, 4rem); line-height: 1.04; letter-spacing: -0.02em; color: var(--purple); max-width: 18ch; font-variation-settings: "opsz" 144, "SOFT" 50; }
+  .problem h2 .yellow { color: var(--yellow); }
+  .problem-body { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; max-width: 980px; }
+  .problem-body p { font-size: clamp(1rem, 1.18vw, 1.05rem); line-height: 1.7; color: var(--charcoal); }
+  @media (max-width: 720px) { .problem-body { grid-template-columns: 1fr; gap: 28px; } }
+
+  /* Manifesto strip */
+  .strip { background: var(--purple-deep); color: var(--cream); padding: 70px var(--pad); border-top: 1px solid rgba(229, 180, 63, 0.15); border-bottom: 1px solid rgba(229, 180, 63, 0.15); overflow: hidden; }
+  .strip-inner { display: flex; gap: 80px; animation: scroll 50s linear infinite; white-space: nowrap; }
+  .strip-item { font-family: var(--serif); font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 350; color: var(--cream); font-variation-settings: "opsz" 144, "SOFT" 50; }
+  .strip-item .yellow { color: var(--yellow); }
+  .strip-dot { color: var(--yellow); font-size: clamp(2rem, 4.2vw, 3.2rem); align-self: center; }
+  @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* Method */
+  .method { background: var(--cream); padding: 130px var(--pad); }
+  .method-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: end; margin-bottom: 80px; }
+  .method-head h2 { font-family: var(--serif); font-weight: 350; font-size: clamp(2.2rem, 5.5vw, 4.3rem); line-height: 0.98; letter-spacing: -0.025em; color: var(--purple); font-variation-settings: "opsz" 144, "SOFT" 50; max-width: 14ch; }
+  .method-head h2 .yellow { color: var(--yellow); }
+  .method-head p { font-size: 1.05rem; line-height: 1.7; color: var(--gray); max-width: 32ch; padding-bottom: 8px; }
+  @media (max-width: 720px) { .method-head { grid-template-columns: 1fr; gap: 24px; } }
+  .pillar { display: grid; grid-template-columns: 90px 1fr 1.4fr; gap: 48px; padding: 44px 0; border-top: 1px solid var(--cream-deep); align-items: start; transition: padding 0.3s ease; }
+  .pillar:last-child { border-bottom: 1px solid var(--cream-deep); }
+  .pillar:hover { padding-left: 8px; }
+  .pillar-num { font-family: var(--serif); font-size: 58px; font-weight: 350; color: var(--yellow); font-variation-settings: "opsz" 144; line-height: 1; }
+  .pillar-name { font-family: var(--serif); font-size: 42px; font-weight: 400; color: var(--purple); letter-spacing: -0.02em; line-height: 1.05; font-variation-settings: "opsz" 144, "SOFT" 50; }
+  .pillar-tag { display: block; font-family: var(--sans); font-size: 11px; color: var(--gray); margin-top: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+  .pillar-body { font-size: 1rem; line-height: 1.7; color: var(--charcoal); padding-top: 14px; }
+  @media (max-width: 880px) { .pillar { grid-template-columns: 60px 1fr; gap: 24px; } .pillar-body { grid-column: 2; } .pillar-num { font-size: 40px; } .pillar-name { font-size: 28px; } }
+
+  /* Cases */
+  .cases { background: var(--cream-deep); padding: 130px var(--pad); }
+  .cases-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 64px; flex-wrap: wrap; }
+  .cases-head h2 { font-family: var(--serif); font-weight: 350; font-size: clamp(2rem, 4.8vw, 3.6rem); line-height: 1.02; letter-spacing: -0.022em; color: var(--purple); font-variation-settings: "opsz" 144, "SOFT" 50; max-width: 16ch; }
+  .cases-head h2 .yellow { color: var(--yellow); }
+  .cases-note { font-size: 0.92rem; color: var(--gray); max-width: 28ch; line-height: 1.6; }
+  .case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .case { background: var(--cream); padding: 32px 28px; border-radius: 6px; transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative; overflow: hidden; border: 1px solid rgba(46, 26, 71, 0.06); }
+  .case::after { content: ''; position: absolute; top: 0; left: 0; width: 0; height: 3px; background: var(--yellow); transition: width 0.5s ease; }
+  .case:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -16px rgba(46, 26, 71, 0.18); }
+  .case:hover::after { width: 100%; }
+  .case-niche { font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--yellow); font-weight: 700; margin-bottom: 18px; }
+  .case-headline { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; line-height: 1.2; color: var(--purple); margin-bottom: 18px; letter-spacing: -0.015em; font-variation-settings: "opsz" 144, "SOFT" 50; }
+  .case-detail { font-size: 0.9rem; line-height: 1.55; color: var(--gray); }
+  .case-metric { margin-top: 22px; padding-top: 16px; border-top: 1px dashed rgba(46, 26, 71, 0.12); font-family: var(--sans); font-size: 0.9rem; font-weight: 600; color: var(--purple); letter-spacing: 0.01em; }
+
+  /* Testimonials */
+  .testimonials { background: var(--cream); padding: 130px var(--pad); }
+  .testimonials-head { margin-bottom: 64px; }
+  .testimonials-head h2 { font-family: var(--serif); font-weight: 350; font-size: clamp(2rem, 4.8vw, 3.6rem); line-height: 1.02; letter-spacing: -0.022em; color: var(--purple); max-width: 18ch; font-variation-settings: "opsz" 144, "SOFT" 50; }
+  .testimonials-head h2 .yellow { color: var(--yellow); }
+  .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px 40px; }
+  .testimonial { padding: 8px 0; position: relative; }
+  .quote-mark { font-family: var(--serif); font-size: 72px; color: var(--yellow); line-height: 0.4; margin-bottom: 20px; font-weight: 400; font-variation-settings: "opsz" 144; }
+  .testimonial-quote { font-family: var(--serif); font-size: 1.15rem; font-weight: 400; line-height: 1.5; color: var(--purple); margin-bottom: 26px; letter-spacing: -0.005em; font-variation-settings: "opsz" 144, "SOFT" 50; }
+  .testimonial-author { border-top: 1px solid var(--cream-deep); padding-top: 16px; }
+  .author-name { font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--purple); display: block; margin-bottom: 4px; }
+  .author-tag { font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--yellow); font-weight: 700; }
+
+  /* Paths */
+  .paths { background: var(--purple); color: var(--cream); padding: 130px var(--pad); position: relative; overflow: hidden; }
+  .paths::before { content: ''; position: absolute; top: 50%; left: 50%; width: 800px; height: 800px; background: radial-gradient(circle, rgba(229, 180, 63, 0.06) 0%, transparent 60%); transform: translate(-50%, -50%); pointer-events: none; }
+  .paths-head { text-align: center; margin-bottom: 72px; position: relative; }
+  .paths-head h2 { font-family: var(--serif); font-weight: 350; font-size: clamp(2rem, 5.2vw, 4rem); line-height: 1.02; letter-spacing: -0.022em; color: var(--white); font-variation-settings: "opsz" 144, "SOFT" 50; max-width: 22ch; margin: 24px auto 0; }
+  .paths-head h2 .yellow { color: var(--yellow); }
+  .paths-head p { margin-top: 22px; color: rgba(250, 246, 239, 0.7); font-size: 1rem; line-height: 1.7; max-width: 44ch; margin-left: auto; margin-right: auto; }
+  .paths-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1100px; margin: 0 auto; position: relative; }
+  @media (max-width: 880px) { .paths-grid { grid-template-columns: 1fr; } }
+  .path { background: rgba(250, 246, 239, 0.04); border: 1px solid rgba(250, 246, 239, 0.12); border-radius: 8px; padding: 44px 38px; transition: background 0.3s, border-color 0.3s, transform 0.3s; position: relative; }
+  .path:hover { background: rgba(250, 246, 239, 0.07); border-color: rgba(229, 180, 63, 0.4); transform: translateY(-4px); }
+  .path-tag { display: inline-block; padding: 6px 12px; border: 1px solid rgba(229, 180, 63, 0.4); border-radius: 999px; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--yellow); font-weight: 600; margin-bottom: 26px; }
+  .path h3 { font-family: var(--serif); font-size: 2.1rem; font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; color: var(--white); margin-bottom: 14px; font-variation-settings: "opsz" 144, "SOFT" 50; }
+  .path h3 .yellow { color: var(--yellow); }
+  .path-sub { font-size: 0.97rem; line-height: 1.65; color: rgba(250, 246, 239, 0.72); margin-bottom: 28px; }
+  .path-list { list-style: none; margin-bottom: 32px; }
+  .path-list li { padding: 10px 0; border-top: 1px solid rgba(250, 246, 239, 0.08); font-size: 0.92rem; color: rgba(250, 246, 239, 0.85); display: flex; align-items: start; gap: 12px; }
+  .path-list li::before { content: '→'; color: var(--yellow); flex-shrink: 0; }
+  .input-row { display: flex; gap: 8px; }
+  .input-row input { flex: 1; padding: 14px 18px; background: rgba(250, 246, 239, 0.06); border: 1px solid rgba(250, 246, 239, 0.16); color: var(--cream); border-radius: 999px; font-family: var(--sans); font-size: 14px; outline: none; transition: border-color 0.2s, background 0.2s; }
+  .input-row input::placeholder { color: rgba(250, 246, 239, 0.5); }
+  .input-row input:focus { border-color: var(--yellow); background: rgba(250, 246, 239, 0.1); }
+  .submit-btn { padding: 14px 24px; background: var(--yellow); color: var(--purple); border-radius: 999px; font-weight: 600; font-size: 13px; transition: transform 0.2s, background 0.2s; white-space: nowrap; }
+  .submit-btn:hover { transform: translateY(-1px); background: var(--yellow-soft); }
+  .form-note { margin-top: 14px; font-size: 12px; color: rgba(250, 246, 239, 0.5); }
+  .success-msg { display: none; padding: 14px 18px; background: rgba(229, 180, 63, 0.12); border: 1px solid rgba(229, 180, 63, 0.4); border-radius: 8px; color: var(--yellow); font-size: 14px; }
+  .success-msg.show { display: block; }
+  .path-cta-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; background: var(--yellow); color: var(--purple); border-radius: 999px; font-size: 14px; font-weight: 600; transition: transform 0.2s, background 0.2s; }
+  .path-cta-btn:hover { transform: translateY(-2px); background: var(--yellow-soft); }
+  .path-cta-btn .arrow { transition: transform 0.2s; }
+  .path-cta-btn:hover .arrow { transform: translateX(4px); }
+
+  /* Fit / Not Fit */
+  .fit { background: var(--cream); padding: 130px var(--pad); }
+  .fit-head { text-align: center; margin-bottom: 64px; }
+  .fit-head h2 { font-family: var(--serif); font-weight: 350; font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.02; letter-spacing: -0.022em; color: var(--purple); max-width: 22ch; margin: 18px auto 0; font-variation-settings: "opsz" 144, "SOFT" 50; }
+  .fit-head h2 .yellow { color: var(--yellow); }
+  .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1080px; margin: 0 auto; }
+  @media (max-width: 760px) { .fit-grid { grid-template-columns: 1fr; gap: 56px; } }
+  .fit-col h3 { font-family: var(--serif); font-size: 1.55rem; font-weight: 400; color: var(--purple); margin-bottom: 6px; font-variation-settings: "opsz" 144, "SOFT" 50; }
+  .fit-col h3 .yellow { color: var(--yellow); }
+  .fit-col .rule { margin-top: 18px; }
+  .fit-col ul { list-style: none; margin-top: 8px; }
+  .fit-col li { padding: 16px 0; border-top: 1px solid var(--cream-deep); font-size: 0.98rem; line-height: 1.55; color: var(--charcoal); display: flex; align-items: start; gap: 14px; }
+  .fit-col li::before { content: ''; flex-shrink: 0; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; }
+  .fit-col.for li::before { background: var(--yellow); }
+  .fit-col.not li { color: var(--gray); }
+  .fit-col.not li::before { background: transparent; border: 1px solid var(--gray-soft); }
+
+  /* Final */
+  .final { background: var(--purple-deep); color: var(--cream); padding: 140px var(--pad); text-align: center; position: relative; overflow: hidden; }
+  .final::before { content: ''; position: absolute; top: -50%; left: 50%; width: 1200px; height: 1200px; background: radial-gradient(circle, rgba(229, 180, 63, 0.08) 0%, transparent 50%); transform: translateX(-50%); pointer-events: none; }
+  .final .wrap { position: relative; }
+  .final h2 { font-family: var(--serif); font-size: clamp(2.4rem, 6.5vw, 5rem); font-weight: 350; line-height: 1.0; letter-spacing: -0.025em; color: var(--white); max-width: 18ch; margin: 24px auto 0; font-variation-settings: "opsz" 144, "SOFT" 50; }
+  .final h2 .yellow { color: var(--yellow); }
+  .final p { margin-top: 26px; color: rgba(250, 246, 239, 0.7); font-size: 1.02rem; line-height: 1.7; max-width: 42ch; margin-left: auto; margin-right: auto; }
+
+  /* Footer */
+  footer { background: var(--purple-deep); color: rgba(250, 246, 239, 0.6); padding: 60px var(--pad) 40px; border-top: 1px solid rgba(250, 246, 239, 0.08); }
+  .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .foot .logo { color: var(--cream); }
+  .foot-links { display: flex; gap: 28px; font-size: 13px; }
+  .foot-links a:hover { color: var(--cream); }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Light<span>house</span></a>
+    <div class="nav-links">
+      <a href="#method">Method</a>
+      <a href="#cases">Results</a>
+      <a href="#paths">Cohort &amp; Agency</a>
+      <a href="#paths" class="nav-btn">Apply →</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      <span class="eyebrow">The Institution For Expert Authority</span>
+    </div>
+    <h1>You bring the <span class="yellow">expertise.</span><br />We make you known.</h1>
+    <p class="hero-sub">Not influence. Authority.</p>
+    <p class="hero-tag">For experts who refuse to play the influencer game — and want to become the trusted voice in their field.</p>
+    <div class="hero-ctas">
+      <a href="#paths" class="btn btn-primary">Join the Cohort Waitlist <span class="arrow">→</span></a>
+      <a href="#paths" class="btn btn-secondary">Book an Agency Call <span class="arrow">→</span></a>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-num">4</span><span class="meta-label">Pillar Methodology</span></div>
+      <div class="meta-item"><span class="meta-num">12+</span><span class="meta-label">Fields Served</span></div>
+      <div class="meta-item"><span class="meta-num">100%</span><span class="meta-label">Application-only</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap reveal">
+    <span class="eyebrow muted">The State Of Things</span>
+    <div class="rule" style="margin-top: 20px;"></div>
+    <h2>Social media rewards the loudest, not the <span class="yellow">most skilled.</span></h2>
+    <div class="problem-body">
+      <p>The most-followed voices in any field are rarely the most expert. They are simply the most willing to perform for the algorithm. Meanwhile, the people who actually carry the craft remain invisible.</p>
+      <p>They post sometimes. They get five likes. They wonder if they are doing it wrong. They are not. They are playing a game built for somebody else. Lighthouse teaches a different one — older, slower, built to last.</p>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="strip-inner">
+    <span class="strip-item"><span class="yellow">Authority</span>, not influence.</span>
+    <span class="strip-dot">·</span>
+    <span class="strip-item"><span class="yellow">Resonance</span>, not reach.</span>
+    <span class="strip-dot">·</span>
+    <span class="strip-item"><span class="yellow">Pulled</span>, not pushed.</span>
+    <span class="strip-dot">·</span>
+    <span class="strip-item"><span class="yellow">Patience</span>, not hacks.</span>
+    <span class="strip-dot">·</span>
+    <span class="strip-item"><span class="yellow">Authority</span>, not influence.</span>
+    <span class="strip-dot">·</span>
+    <span class="strip-item"><span class="yellow">Resonance</span>, not reach.</span>
+    <span class="strip-dot">·</span>
+    <span class="strip-item"><span class="yellow">Pulled</span>, not pushed.</span>
+    <span class="strip-dot">·</span>
+    <span class="strip-item"><span class="yellow">Patience</span>, not hacks.</span>
+    <span class="strip-dot">·</span>
+  </div>
+</section>
+
+<section class="method" id="method">
+  <div class="wrap reveal">
+    <div class="method-head">
+      <div>
+        <span class="eyebrow muted">The Lighthouse Method</span>
+        <div class="rule" style="margin-top: 20px;"></div>
+        <h2>Four pillars. One <span class="yellow">transformation.</span></h2>
+      </div>
+      <p>A lighthouse does not chase ships. It stands. It shines. Ships come. That is the shape of authority — and the shape of this method.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div>
+          <div class="pillar-name">Stake</div>
+          <span class="pillar-tag">Claim your ground</span>
+        </div>
+        <div class="pillar-body">Sharp niche. Sharper POV. Sharpest enemy. Most experts disappear into the noise because they refuse to take a position. We force one — and everything else follows.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div>
+          <div class="pillar-name">Signal</div>
+          <span class="pillar-tag">Speak with authority</span>
+        </div>
+        <div class="pillar-body">Content that signals expertise, not entertainment. Frameworks. Contrarian takes. Named concepts. You don't chase trends — you create the reference points others quote.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div>
+          <div class="pillar-name">Story</div>
+          <span class="pillar-tag">Be the human, not just the expert</span>
+        </div>
+        <div class="pillar-body">Personal narrative. Credibility woven with conviction. Authority without humanity feels cold. Story without authority is just content. We teach you to do both.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <div>
+          <div class="pillar-name">Shine</div>
+          <span class="pillar-tag">Be seen everywhere your field looks</span>
+        </div>
+        <div class="pillar-body">Your authority extends beyond your own page. You become recognised in the rooms that matter — wherever your field pays attention. This is where a creator becomes a name.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cases" id="cases">
+  <div class="wrap reveal">
+    <div class="cases-head">
+      <div>
+        <span class="eyebrow muted">Proof</span>
+        <div class="rule" style="margin-top: 20px;"></div>
+        <h2>Same method. <span class="yellow">Different fields.</span></h2>
+      </div>
+      <p class="cases-note">Names anonymised here. Full case studies shared on the application call.</p>
+    </div>
+    <div class="case-grid">
+      <div class="case">
+        <div class="case-niche">AI Practitioner</div>
+        <h3 class="case-headline">From 800 to 22K aligned followers in 7 months.</h3>
+        <p class="case-detail">Built authority through weekly POV essays and a signature framework. Now a recognised voice in their field.</p>
+        <p class="case-metric">+ 27× audience growth</p>
+      </div>
+      <div class="case">
+        <div class="case-niche">Parenting Voice</div>
+        <h3 class="case-headline">From invisible to a leading voice in 6 months.</h3>
+        <p class="case-detail">Disciplined, distinctive content built recognition and reach in a crowded niche. Became a sought-after presence in their field.</p>
+        <p class="case-metric">+ 50K aligned followers</p>
+      </div>
+      <div class="case">
+        <div class="case-niche">Healthcare Expert</div>
+        <h3 class="case-headline">Silent practitioner to category authority in under a year.</h3>
+        <p class="case-detail">Turned clinical depth into shareable, trustworthy content. Now recognised across their field.</p>
+        <p class="case-metric">+ 14K followers · clear authority position</p>
+      </div>
+      <div class="case">
+        <div class="case-niche">Climate Strategist</div>
+        <h3 class="case-headline">Brand-recognised in their field within nine months.</h3>
+        <p class="case-detail">Named methodology. Sharp weekly POV. Became a defining voice on a specific climate vertical.</p>
+        <p class="case-metric">5× audience growth · zero outbound</p>
+      </div>
+      <div class="case">
+        <div class="case-niche">Finance Educator</div>
+        <h3 class="case-headline">From silent on LinkedIn to 15K aligned followers in 9 months.</h3>
+        <p class="case-detail">Built a sharp POV on capital allocation. Became the go-to name in their lane.</p>
+        <p class="case-metric">+ 19× growth · recognised authority</p>
+      </div>
+      <div class="case">
+        <div class="case-niche">Design Leader</div>
+        <h3 class="case-headline">Recognised authority in their craft category within a year.</h3>
+        <p class="case-detail">Positioned around process, not portfolio. Built a loyal following of peers and admirers.</p>
+        <p class="case-metric">+ 18K followers · field recognition</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="wrap reveal">
+    <div class="testimonials-head">
+      <span class="eyebrow muted">In Their Words</span>
+      <div class="rule" style="margin-top: 20px;"></div>
+      <h2>What our students <span class="yellow">actually say.</span></h2>
+    </div>
+    <div class="testimonial-grid">
+      <!-- TESTIMONIAL 1 — replace name, quote, and tag with a real client -->
+      <div class="testimonial">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="testimonial-quote">Six months ago I was invisible. Today I have a clear voice in my niche and inbound that feels effortless. The Method gave me something I could actually follow.</p>
+        <div class="testimonial-author">
+          <span class="author-name">Aisha K.</span>
+          <span class="author-tag">AI Practitioner</span>
+        </div>
+      </div>
+
+      <!-- TESTIMONIAL 2 -->
+      <div class="testimonial">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="testimonial-quote">I was tired of watching less knowledgeable people get all the attention. Lighthouse helped me find my voice and trust it. The growth has been a side effect — the real shift is internal.</p>
+        <div class="testimonial-author">
+          <span class="author-name">Priya M.</span>
+          <span class="author-tag">Parenting Voice</span>
+        </div>
+      </div>
+
+      <!-- TESTIMONIAL 3 -->
+      <div class="testimonial">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="testimonial-quote">What I joined for was a programme. What I left with was a category of my own. I think about my work differently now — and so does my industry.</p>
+        <div class="testimonial-author">
+          <span class="author-name">Rohit S.</span>
+          <span class="author-tag">Climate Strategist</span>
+        </div>
+      </div>
+
+      <!-- To add more testimonials: copy a whole <div class="testimonial">…</div> block above and paste it here -->
+    </div>
+  </div>
+</section>
+
+<section class="paths" id="paths">
+  <div class="wrap reveal">
+    <div class="paths-head">
+      <span class="eyebrow">Two Ways To Begin</span>
+      <h2>You learn it. Or <span class="yellow">we run it.</span></h2>
+      <p>The cohort teaches you the method so you build authority yourself. The agency runs the method for you — end to end.</p>
+    </div>
+    <div class="paths-grid">
+      <div class="path">
+        <span class="path-tag">The Cohort · Launching Soon</span>
+        <h3>Build it <span class="yellow">yourself.</span></h3>
+        <p class="path-sub">A live, application-only cohort. Twelve weeks. Real assignments on your real account. You leave with the full method installed.</p>
+        <ul class="path-list">
+          <li>Weekly live sessions with the founder</li>
+          <li>Private community of fellow Rising Experts</li>
+          <li>Direct feedback on your content, week by week</li>
+          <li>Lifetime access to recordings &amp; frameworks</li>
+          <li>Selective: 30–40% of applicants accepted</li>
+        </ul>
+        <form id="cohortForm">
+          <div class="input-row">
+            <input type="email" id="cohortEmail" placeholder="your@email.com" required />
+            <button type="submit" class="submit-btn">Join Waitlist</button>
+          </div>
+          <p class="form-note">Be the first to know when applications open.</p>
+        </form>
+        <div class="success-msg" id="cohortSuccess">You're on the list. We'll be in touch. <strong>— L</strong></div>
+      </div>
+      <div class="path">
+        <span class="path-tag">The Agency · Now Accepting Clients</span>
+        <h3>Have it <span class="yellow">handled.</span></h3>
+        <p class="path-sub">A done-for-you authority partnership. We run the method on your accounts. You focus on your craft.</p>
+        <ul class="path-list">
+          <li>Full strategy &amp; positioning audit</li>
+          <li>Content production across Instagram &amp; LinkedIn</li>
+          <li>Hooks, frameworks, case study development</li>
+          <li>Cross-platform outreach &amp; pitching</li>
+          <li>Monthly authority reviews</li>
+        </ul>
+        <a href="REPLACE_WITH_YOUR_CALENDLY_LINK" target="_blank" rel="noopener" class="path-cta-btn">Book a Discovery Call <span class="arrow">→</span></a>
+        <p class="form-note" style="margin-top: 14px;">30 minutes. Free. Honest about fit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fit">
+  <div class="wrap reveal">
+    <div class="fit-head">
+      <span class="eyebrow muted">An Honest Filter</span>
+      <h2>Lighthouse is not for <span class="yellow">everyone.</span></h2>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-col for">
+        <span class="eyebrow">For You If</span>
+        <div class="rule"></div>
+        <h3>You have the <span class="yellow">craft.</span></h3>
+        <ul>
+          <li>You have done the work. Years of it.</li>
+          <li>You watch louder, lesser voices get the attention you deserve.</li>
+          <li>You want to be respected, not famous.</li>
+          <li>You are willing to commit to the long game.</li>
+        </ul>
+      </div>
+      <div class="fit-col not">
+        <span class="eyebrow muted">Not For You If</span>
+        <div class="rule" style="background: var(--gray-soft);"></div>
+        <h3 style="color: var(--gray);">You want a shortcut.</h3>
+        <ul>
+          <li>You are at the beginning of your craft.</li>
+          <li>You want to go viral or become an influencer.</li>
+          <li>You are chasing fast revenue.</li>
+          <li>You believe authority can be hacked in 30 days.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap reveal">
+    <span class="eyebrow">One Last Thing</span>
+    <h2>If you read this far — this was <span class="yellow">for you.</span></h2>
+    <p>The institution is being built right now. Watch from the audience, or step in while the room is still small.</p>
+    <div style="margin-top: 44px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+      <a href="#paths" class="btn btn-primary">Join the Waitlist <span class="arrow">→</span></a>
+      <a href="#paths" class="btn btn-secondary">Book an Agency Call <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#" class="logo">Light<span>house</span></a>
+    <div class="foot-links">
+      <a href="#method">Method</a>
+      <a href="#cases">Results</a>
+      <a href="#paths">Apply</a>
+      <a href="mailto:hello@example.com">Contact</a>
+    </div>
+    <div style="font-size: 12px; opacity: 0.5;">© Lighthouse · For experts who want to be known.</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const form = document.getElementById('cohortForm');
+  const success = document.getElementById('cohortSuccess');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('cohortEmail').value.trim();
+    if (!email) return;
+    // TODO: wire to your email provider (ConvertKit / Mailchimp / Beehiiv)
+    console.log('Waitlist signup:', email);
+    form.style.display = 'none';
+    success.classList.add('show');
+  });
+
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.padding = window.scrollY > 20 ? '12px var(--pad)' : '18px var(--pad)';
+  });
+</script>
+
+</body>
+</html>
